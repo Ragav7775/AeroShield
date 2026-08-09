@@ -1,0 +1,148 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   HeroCanvas.css
+   Apple-Style Pinned Sticky Viewport & Layering Architecture
+═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-frame-opacity: 0.14;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Fixed homepage background canvas ─────────────────────────────────────
+ *
+ * This canvas displays the final frame after the 92% handoff.
+ * It remains fixed until the footer enters the viewport, then HeroCanvas.tsx
+ * translates it upward so its bottom edge follows the footer's top edge.
+ */
+.fixed-homepage-bg-canvas {
+  position: fixed;
+  inset: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  z-index: 0;
+  pointer-events: none;
+
+  opacity: 0;
+  display: block;
+
+  transform: translate3d(0, 0, 0);
+  transform-origin: center center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* ── Loader (z-index: 200) ───────────────────────────────────────────────── */
+.canvas-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #f7f7f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 40px 52px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(250, 177, 47, 0.3);
+  border-radius: 24px;
+  box-shadow: 0 24px 56px rgba(250, 177, 47, 0.15);
+}
+
+.loader-text {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  font-family: 'SF Mono', monospace;
+}
+
+/* ── 600vh Master Scroll Track ───────────────────────────────────────────── */
+.hero-canvas-track {
+  position: relative;
+  height: 600vh;
+  width: 100%;
+  /* background: #f7f7f7; */
+  background: transparent;
+  z-index: 1;
+}
+
+/* ── Pinned Sticky Viewport (100vh) ──────────────────────────────────────── */
+.sticky-canvas-wrapper {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  /* background: #f7f7f7; */
+  background: transparent;
+  z-index: 1;
+}
+
+/* ── Main Animated Canvas (z-index: 1) ───────────────────────────────────── */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* background: #f7f7f7; */
+  background: transparent;
+  z-index: 1;
+  will-change: opacity;
+  backface-visibility: hidden;
+}
+
+/* ── Vignette Gradient Overlay (z-index: 2) ─────────────────────────────── */
+.canvas-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* background: */
+  /* radial-gradient(circle at center, transparent 40%, rgba(247, 247, 247, 0.45) 90%), */
+  /* linear-gradient(180deg, rgba(247, 247, 247, 0.25) 0%, transparent 25%, transparent 75%, rgba(247, 247, 247, 0.45) 100%); */
+  z-index: 2;
+}
+
+/* ── Master Side Progress Indicator Sidebar (z-index: 30) ────────────────── */
+.scroll-indicator-track {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  z-index: 30;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 130px;
+  background: rgba(200, 200, 200, 0.4);
+  border-radius: 9999px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-indicator-fill {
+  width: 100%;
+  background: linear-gradient(180deg, #FAB12F, #c47e00);
+  border-radius: 9999px;
+  box-shadow: 0 0 10px rgba(250, 177, 47, 0.6);
+  transition: height 0.08s linear;
+}
+
+@media (max-width: 480px) {
+  .scroll-indicator-track {
+    display: none;
+  }
+}

@@ -1,0 +1,115 @@
+.scroll-text-overlay-container {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.scroll-text-slot {
+  position: absolute;
+  width: 100%;
+  max-width: 520px;
+  transition: opacity 0.15s linear, transform 0.15s linear, filter 0.15s linear;
+  will-change: opacity, transform, filter;
+}
+
+.scroll-text-slot.align-center {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.scroll-text-slot.align-left {
+  left: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.scroll-text-slot.align-right {
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 1024px) {
+
+  .scroll-text-slot.align-left,
+  .scroll-text-slot.align-right {
+    left: 5%;
+    right: 5%;
+    width: 90%;
+    top: 55%;
+    transform: none;
+  }
+
+  .scroll-text-slot.align-center {
+    left: 5%;
+    right: 5%;
+    width: 90%;
+    transform: translateY(-50%);
+  }
+}
+
+/* Glass panel — AeroShield gold */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(250, 177, 47, 0.28) !important;
+  box-shadow: 0 24px 56px rgba(250, 177, 47, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  padding: 28px 32px !important;
+}
+
+.scroll-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #14171c;
+  margin-top: 8px;
+  line-height: 1.2;
+}
+
+@media (max-width: 640px) {
+  .scroll-card-title {
+    font-size: 1.5rem;
+  }
+
+  .glass-panel {
+    padding: 20px 22px !important;
+  }
+}
+
+.scroll-card-subtitle {
+  font-size: 0.95rem;
+  color: #c47e00;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.scroll-card-desc {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: #4b5563 !important;
+}
+
+.scroll-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(250, 177, 47, 0.12);
+  color: #c47e00;
+  border: 1px solid rgba(250, 177, 47, 0.35);
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}

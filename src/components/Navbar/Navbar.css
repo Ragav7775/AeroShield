@@ -1,0 +1,207 @@
+/* ── AeroShield Navbar ─────────────────────────────────────────────────────── */
+.navbar-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: all 0.35s ease;
+}
+
+.navbar-wrap.transparent {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.navbar-wrap.solid {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid #ebebeb;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Brand */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.navbar-logo {
+  width: 42px;
+  height: 42px;
+  /* background: #fff; */
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* box-shadow: 0 2px 10px rgba(250, 177, 47, 0.2); */
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+  overflow: hidden;
+  padding: 2px;
+  /* border: 1.5px solid rgba(250, 177, 47, 0.3); */
+}
+
+.navbar-brand:hover .navbar-logo {
+  transform: scale(1.06);
+}
+
+.navbar-brand-text {
+  line-height: 1.2;
+}
+
+.navbar-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #14171c;
+  letter-spacing: -0.01em;
+  display: block;
+  text-align: left;
+}
+
+.navbar-brand-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #c47e00;
+  display: block;
+}
+
+/* Desktop nav links */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+}
+
+.nav-link-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-link-btn:hover {
+  color: #14171c;
+  background: #f5f5f5;
+}
+
+.nav-link-btn.active {
+  color: #c47e00;
+  background: rgba(250, 177, 47, 0.1);
+}
+
+/* Compare badge */
+.compare-badge {
+  background: #FAB12F;
+  color: #14171c;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 9999px;
+  padding: 2px 7px;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* CTA button in nav */
+.navbar-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Mobile toggle */
+.mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: #f5f5f5;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #14171c;
+}
+
+/* Mobile menu */
+.mobile-menu {
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+  padding: 16px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.mobile-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: transparent;
+  color: #4b5563;
+}
+
+.mobile-nav-btn:hover {
+  background: #f9f9f9;
+  color: #14171c;
+}
+
+.mobile-nav-btn.active {
+  background: rgba(250, 177, 47, 0.1);
+  color: #c47e00;
+}
+
+@media (max-width: 900px) {
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-cta .btn-gold {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: flex;
+  }
+
+  .navbar-inner {
+    padding: 0 20px;
+  }
+}
